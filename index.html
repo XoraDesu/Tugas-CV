@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional CV</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="20" fill="white" opacity="0.1"/><circle cx="80" cy="80" r="30" fill="white" opacity="0.05"/></svg>');
+            opacity: 0.5;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            object-fit: cover;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .name {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: 300;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+
+        .contact {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            font-size: 14px;
+        }
+
+        .contact a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .contact a:hover {
+            opacity: 0.8;
+        }
+
+        .content {
+            padding: 50px 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .entry {
+            margin-bottom: 30px;
+            padding-left: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .entry-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .entry-subtitle {
+            font-size: 16px;
+            color: #764ba2;
+            font-weight: 500;
+        }
+
+        .entry-date {
+            font-size: 14px;
+            color: #999;
+            font-style: italic;
+        }
+
+        .entry-description {
+            color: #555;
+            line-height: 1.6;
+            margin-top: 8px;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .skill-category-title {
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 15px;
+            text-transform: uppercase;
+        }
+
+        .skill {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .skill-name {
+            flex: 1;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .skill-bar {
+            flex: 2;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            margin-left: 10px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 3px;
+        }
+
+        .footer {
+            background: #f8f9ff;
+            padding: 20px 40px;
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                padding: 30px 20px;
+            }
+
+            .name {
+                font-size: 32px;
+            }
+
+            .title {
+                font-size: 18px;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .contact {
+                gap: 15px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="header-content">
+                <img src="Jaabir.JPG" alt="Profile Photo" class="profile-photo">
+                <div class="name">Muhammad Jaabir Syaddad</div>
+                <div class="title">Junior Web Developer | Graphic Designer</div>
+                <div class="contact">
+                    <a href="mailto:xoradaz@gmail.com">📧 xoradaz@gmail.com</a>
+                    <a href="tel:+1234567890">📱 +1 (234) 567-890</a>
+                    <a href="#">🌐 yourwebsite.com</a>
+                    <a href="#">💼 linkedin.com/in/yourprofile</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Professional Summary -->
+            <div class="section">
+                <div class="section-title">About Me</div>
+                <p style="color: #555; line-height: 1.8; margin-top: 15px;">
+                    Dedicated and detail-oriented Junior Web Developer with a passion for creating visually appealing
+                    and user-friendly websites. Skilled in HTML, CSS, JavaScript, and graphic design tools. Eager to
+                    contribute to team success through hard work, attention to detail, and excellent organizational
+                    skills. Seeking to leverage my technical skills and creativity to help businesses enhance their
+                    online presence.
+                </p>
+            </div>
+
+            <!-- Experience Section -->
+            <div class="section">
+                <div class="section-title">Experience</div>
+
+                <div class="entry">
+                    <div class="entry-header">
+                        <div>
+                            <div class="entry-title">Freelance</div>
+                            <div class="entry-subtitle">On Linkedin</div>
+                        </div>
+                        <div class="entry-date">Dec 2025 - Present</div>
+                    </div>
+                    <div class="entry-description">
+                        • Developed and maintained websites for small businesses using HTML, CSS, and JavaScript.<br>
+                        • Created graphic designs for social media campaigns, enhancing client engagement by 30%.<br
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Education Section -->
+            <div class="section">
+                <div class="section-title">Education</div>
+
+                <div class="entry">
+                    <div class="entry-header">
+                        <div>
+                            <div class="entry-title">Senior High School</div>
+                            <div class="entry-subtitle">PPQIT Al-Mahir</div>
+                        </div>
+                        <div class="entry-date">2025 - 2026</div>
+                    </div>
+                    <div class="entry-description">
+                        • Relevant coursework: Web Development, Graphic Design, Computer Science<br>
+                        • Achievements: Graduated with honors, participated in coding competitions
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="section">
+                <div class="section-title">Skills & Expertise</div>
+
+                <div class="skills-container">
+                    <div class="skill-category">
+                        <div class="skill-category-title">Technical Skills</div>
+                        <div class="skill">
+                            <span class="skill-name">Web Dev</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill">
+                            <span class="skill-name">Graphic Design</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-category-title">Soft Skills</div>
+                        <div class="skill">
+                            <span class="skill-name">Leadership</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        <div class="skill">
+                            <span class="skill-name">Communication</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        <div class="skill">
+                            <span class="skill-name">Problem Solving</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 89%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certifications Section -->
+            <div class="section">
+                <div class="section-title">Certifications & Awards</div>
+
+                <div class="entry">
+                    <div class="entry-header">
+                        <div class="entry-title">No Certification Yet</div>
+                        <!-- <div class="entry-date">2023</div> -->
+                    </div>
+                    <!-- <div class="entry-description">Issuing Organization | Brief description of achievement</div> -->
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Last Updated: January 2026 | © 2026 Muhammad Jaabir Syaddad. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+
+</html>
